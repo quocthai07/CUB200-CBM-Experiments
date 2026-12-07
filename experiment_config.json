@@ -1,0 +1,52 @@
+{
+  "active_profile": "full",
+  "data": {
+    "split_seed": 42,
+    "val_fraction": 0.1
+  },
+  "features": {
+    "backbone": "resnet50",
+    "weights": "IMAGENET1K_V1",
+    "batch_size": 64,
+    "workers": 2
+  },
+  "training": {
+    "batch_size": 256,
+    "learning_rate": 0.003,
+    "weight_decay": 0.0001,
+    "checkpoint_every": 5,
+    "early_stopping_patience": 12
+  },
+  "evaluation": {
+    "hard_threshold": 0.5,
+    "intervention_seed": 42,
+    "intervention_repeats": 5,
+    "intervention_step": 2,
+    "ablation_seed": 42,
+    "ablation_widths": [112, 50, 20]
+  },
+  "profiles": {
+    "pilot": {
+      "seeds": [42],
+      "joint_lambdas": [0.1],
+      "epochs": {
+        "blackbox": 2,
+        "concept_predictor": 2,
+        "independent": 2,
+        "sequential": 2,
+        "joint": 2
+      }
+    },
+    "full": {
+      "seeds": [42, 43, 44],
+      "joint_lambdas": [0.01, 0.1, 1.0],
+      "epochs": {
+        "blackbox": 40,
+        "concept_predictor": 45,
+        "independent": 65,
+        "sequential": 65,
+        "joint": 65
+      }
+    }
+  }
+}
